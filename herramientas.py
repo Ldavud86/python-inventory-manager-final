@@ -20,26 +20,53 @@ def pedir_texto(mensaje):
     return dato
 
 
-def pedir_precio():
+def pedir_entero(mensaje):
     """
-    Solicita un precio al usuario sin decimales.
+    Solicita un número positivo al usuario.
 
     Valida que el dato ingresado sea numérico
     y mayor a cero.
 
     Salida:
-        int: Precio validado convertido a entero.
+        int: Número entero validado.
     """
 
     while True:
-        precio = input("Precio (sin decimales): ").strip()
+        entero = input(mensaje).strip()
 
-        if not precio.isdigit() or int(precio) <= 0:
+        if not entero.isdigit() or int(entero) <= 0:
             mensaje_error("Debe ingresar un número")
 
         else:
-            precio = int(precio)
-            return precio
+            entero = int(entero)
+            return entero
+        
+
+def pedir_real(mensaje):
+    """
+    Solicita un número positivo entero o real al usuario.
+
+    Valida que el dato ingresado sea numérico
+    y mayor a cero.
+
+    Salida:
+        float: Número validado convertido a real.
+    """
+
+    while True:
+        numero = input(mensaje).strip()
+
+        try:
+            numero = float(numero)
+
+            if numero <= 0:
+                mensaje_error("Debe ingresar un número mayor a cero")
+
+            else:
+                return numero
+
+        except ValueError:
+            mensaje_error("Debe ingresar un número válido")
         
 
 def es_salida(texto):
@@ -92,63 +119,3 @@ def confirmar_accion(mensaje):
             mensaje_error("Debe ingresar una opción válida")
 
 
-def guardar_productos(lista_productos):
-    """
-    Guarda los productos en un archivo de texto.
-
-    Recorre la lista de productos y almacena sus datos
-    en el archivo "productos.txt".
-
-    Si no existen productos cargados, muestra un mensaje
-    de error al usuario.
-
-    Salida:
-        Ninguna.
-    """
-     
-    if not lista_productos:
-        mensaje_error("No hay datos existentes")
-        return
-
-    with open("productos.txt", "w") as archivo:
-        for producto in lista_productos:
-            archivo.write(f"{producto['nombre']},{producto['categoria']},{producto['precio']}\n")
-
-    mensaje_exitoso("Guardado correctamente")
-
-
-def cargar_productos():
-    """
-    Carga los productos desde un archivo de texto.
-
-    Vacía la lista actual de productos y reconstruye
-    su contenido utilizando los datos almacenados en
-    "productos.txt".
-
-    Si el archivo no existe, muestra un mensaje
-    de error al usuario.
-
-    Salida:
-        Ninguna.
-    """
-
-    
-    try:
-        productos_cargados = []
-
-        with open("productos.txt", "r") as archivo:
-            for linea in archivo:
-                nombre, categoria, precio = linea.strip().split(",")
-
-                productos_cargados.append({
-                    "nombre": nombre,
-                    "categoria": categoria,
-                    "precio": int(precio)
-                })
-
-        mensaje_exitoso("Archivo cargado")
-
-    except FileNotFoundError:
-        mensaje_error("No existe el archivo")
-
-    return productos_cargados

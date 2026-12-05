@@ -17,7 +17,7 @@ Parámetros:
     mensaje (str): Texto descriptivo de la acción efectuada.
     """
     
-    print(f"\t {mensaje}")
+    print(f"\033[32m\t {mensaje}\033[0m")
 
 
 
